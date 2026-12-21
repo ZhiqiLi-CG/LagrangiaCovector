@@ -16,14 +16,12 @@ class Diff_Operator(Voronoi2_Diff_Operator, Voronoi3_Diff_Operator):
         Voronoi3_Diff_Operator.__init__(self, particle_system, density_0)
 
     def pre_calculation(self, method):
-        print("pre_calculation method:", METHOD_NAME[method])
         if method == 3:
             self.Voronoi2_pre_calculation()
         elif method == 4:
             self.Voronoi3_pre_calculation()
 
     def calculate_vector_gradient(self, method: int, raw_data: ti.template(), result_data: ti.template(), verbose: bool, boundary_type=3):
-        print("self.ps.edge_number", self.ps.edge_number)
         if method == 3:
             self.Voronoi2_calculate_vector_gradient(raw_data, result_data, verbose, boundary_type)
         elif method == 4:

@@ -27,8 +27,6 @@ class ParticleSystem:
         self.domain_end = np.array(self.cfg.get_cfg("domainEnd"))
         self.domain_size = self.domain_end - self.domain_start
         self.dim = len(self.domain_size)
-        print("self.dim==2",self.dim==2)
-        print("self.dim==3",self.dim==3)
         assert self.dim > 1
         self.particle_radius = 0.01  # particle radius
         self.particle_radius = self.cfg.get_cfg("particleRadius")
@@ -59,7 +57,7 @@ class ParticleSystem:
             self.support_radius
         )
         grid_points_np+=np.array([self.grid_size/2 for i in range(self.dim)])
-        assert(check_number==self.domain_grid_number,"different method calculate gird size must equal")
+        assert check_number == self.domain_grid_number, "grid size from the two counting methods differs"
         self.grid_points.from_numpy(grid_points_np)
         self.cfl=self.cfg.get_cfg("cfl")
         if(self.cfl is None):
@@ -149,9 +147,6 @@ class ParticleSystem:
         self.particle_actual_num[None] = self.fluid_particle_num[None] + self.air_particle_num[None]+self.solid_particle_num[None]
 
 
-        print(f"Current particle num: {self.particle_num[None]}, Particle max num: {self.particle_max_num},Reserve num:{self.reserve_particle_num}",
-              f"fluid_number:{fluid_particle_num}",f"solid_number:{ rigid_particle_num}"
-              )
 
 #=====================================================================#
 #==================== 3. Particles and its attribute =================#
@@ -395,7 +390,6 @@ class ParticleSystem:
 #==================== 4. Initialize particles ========================#
 #=====================================================================#
         scene_name=self.cfg.get_cfg("scene_name")
-        print(scene_name)
         INIT_SCENE[scene_name].init(config_path)
         if(self.dim==2):
             velocity_map=INIT_SCENE[scene_name].init_velocity_2D
@@ -418,7 +412,6 @@ class ParticleSystem:
         else:
             self.fluid_velocity_manual_map=INIT_SCENE[scene_name].set_fluid_velocity_manual_2D
         # Fluid block
-        print("begin init particles")
         for fluid in fluid_blocks:
             obj_id = fluid["objectId"]
             offset = np.array(fluid["translation"])
@@ -442,12 +435,6 @@ class ParticleSystem:
                           dynamic_map=dynamic_map) # 1 indicates fluid
         self.compute_all_number()
         self.free_surface_sampling_and_initialize(self.free_surface_inner,self.free_surface_thickness,True,reset_air_particle=True)
-        print("finish init particles")
-        print("self.fluid_particle_num",self.fluid_particle_num[None])
-        print("self.air_particle_num",self.air_particle_num[None])
-        print("self.solid_particle_num",self.solid_particle_num[None])
-        print("self.particle_actual_num",self.particle_actual_num[None])
-        print("self.particle_max_num",self.particle_max_num)
 
 #=====================================================================#
 #====================== Callable Function  ===========================#
@@ -483,7 +470,6 @@ class ParticleSystem:
         new_positions = new_positions.reshape(-1,
                                               reduce(lambda x, y: x * y, list(new_positions.shape[1:]))).transpose()
 
-        print("new_positions,num_new_particles",new_positions.shape,num_new_particles)
         return new_positions,num_new_particles
 
     def add_cube_parallel(
@@ -593,7 +579,6 @@ class ParticleSystem:
                 self.prefix_sum_executor_cpu(self.grid_particles_num_all)
             self.free_surface_near_find_kernel(air_thick_number*2)
 
-        print("Finish free surface samplling,air number:",self.air_particle_num[None],"solid",self.solid_particle_num[None],"fluid",self.fluid_particle_num[None],"all number",self.particle_actual_num[None])
 
 
 #=====================================================================#

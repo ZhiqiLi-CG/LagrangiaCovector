@@ -15,29 +15,22 @@ class Voronoi_Diff_Base(Diff_Base):
     @ti.kernel
     def test_point(self)->bool:
         broken=False
-        print(">>>>>>>begin to test!")
         for I in ti.grouped(self.ps.x):
             if(self.ps.is_dynamic[I]==4 and I[0]<self.ps.particle_actual_num[None]):
-                print(">>>>>>>",I)
+                print("invalid particle", I)
                 broken=True
             if(self.ps.remove_particle[I]==self.ps.is_remove_particle):
-                print("bad remove, >>>>>>>",I)
+                print("particle marked for removal", I)
                 broken=True
         return broken
 
 
     def _Voronoi_calculate_info(self):
-        print("For voronoi calculation, we only consider the actual points:",self.ps.particle_actual_num[None])
         broken=self.test_point()
         if(broken):
-            print("particle system is broken, please check")
-            raise RuntimeError
-        T1 = time.time()
+            raise RuntimeError("particle system is broken")
         points_np= self.ps.x.to_numpy()
         self.vor = Voronoi(points_np[0:self.ps.particle_actual_num[None],:])
-        T2 = time.time()
-        print("total_time for voronoi generating:",(T2-T1)*1000,"ms")
-        T3 = time.time()
         vor_vertices_np=self.vor.vertices.astype(np.float32)
         vor_points_np=self.vor.points.astype(np.float32)
         vor_edge_position_np=np.array(self.vor.ridge_points)
@@ -46,17 +39,11 @@ class Voronoi_Diff_Base(Diff_Base):
         elif(self.ps.dim==3):
             vor_edge_vertice_np=np.zeros(shape=(len(self.vor.ridge_vertices),self.ps.max_edge_vertices_number),dtype=int)
             vor_edge_vertice_number_np=np.zeros(shape=(len(self.vor.ridge_vertices),),dtype=int)
-            T4 = time.time()
-            print("total_time for prepare array:",(T4-T3)*1000,"ms")
-            T5 = time.time()
             a=self.vor.ridge_vertices
             for i in range(len(a)):
                 edge_number=len(a[i])
                 vor_edge_vertice_np[i,0:edge_number]=np.array(a[i])
                 vor_edge_vertice_number_np[i]=edge_number
-            T6 = time.time()
-            print("total_time for transfering to np array:",(T6-T5)*1000,"ms")
-        T7 = time.time()
         self.ps.vor_vertices.fill(0.0)
         self.ps.vor_points.fill(0.0)
         self.ps.vor_edge_vertice.fill(0)
@@ -67,9 +54,6 @@ class Voronoi_Diff_Base(Diff_Base):
         self.ps.vor_edge_area.fill(0)
         self.ps.vor_edge_center.fill(0)
         self.ps.vor_bad_cell.fill(0)
-        T8 = time.time()
-        print("total_time for filling zero:",(T8-T7)*1000,"ms")
-        print("vor_edge_vertice_np.shape[0]",vor_edge_vertice_np.shape[0])
         self.ps.edge_number[None]=vor_edge_vertice_np.shape[0]
 
 
@@ -81,18 +65,12 @@ class Voronoi_Diff_Base(Diff_Base):
         elif(self.ps.dim==2):
             self._Voronoi_set_func(vor_edge_vertice_np,self.ps.vor_edge_vertice,int)
         self._Voronoi_set_func(vor_edge_position_np,self.ps.vor_edge_position,int)
-        print("finish transfer to GPU")
-        T8 = time.time()
-        print(f"#### CPU Voronoi calculation time: {(T8-T1)*1000} ms")
 
         self.Voronoi_edge_center_calculate()
         self.Voronoi_edge_area_calculate()
         self.Voronoi_volume_calculate(self.ps.edge_number[None])
         self.Voronoi_center_calculate()
         self._check_volume()
-        print("finish calculate the voronoi info data")
-        T8 = time.time()
-        print(f"#### Total Voronoi calculation time (including calculations on the GPU): {(T8 - T1)*1000} ms")
 
 
     def Voronoi_edge_center_calculate(self):
@@ -204,9 +182,7 @@ class Voronoi_Diff_Base(Diff_Base):
                         dist=self.ps.vor_points[p_solid_fluid]-self.ps.vor_points[q_solid_fluid]
                         if(dist.norm()>0):
                             dist=dist/dist.norm()
-                            pre=result[q_solid_fluid]
                             result[q_solid_fluid]+=(dist*dist.dot(self.ps.v[q_solid_fluid]-self.ps.v[p_solid_fluid]))
-                            print("after minus",q_solid_fluid,pre,result[q_solid_fluid],self.ps.v[q_solid_fluid],self.ps.v[p_solid_fluid],dist*dist.dot(self.ps.v[q_solid_fluid]-self.ps.v[p_solid_fluid]))
 
 #############################################################
 ### precondition set
@@ -287,7 +263,6 @@ class Voronoi_Diff_Base(Diff_Base):
         self,
         edge_number:int
     ):
-        print("self.edge_number",edge_number)
         for I in ti.grouped(self.ps.vor_edge_vertice):
             self._Voronoi_edge_center_calculate_2D(
                 I,
@@ -631,8 +606,6 @@ class Voronoi_Diff_Base(Diff_Base):
                     vertice_number[p2]+=1
                     center[p1]+=(vertices[v1]+vertices[v2])/2
                     center[p2]+=(vertices[v1]+vertices[v2])/2
-        else:
-            print("Not implementation Error")
 
     @ti.func
     def _Voronoi_center_calculate_based_edge_2D(
@@ -727,8 +700,6 @@ class Voronoi_Diff_Base(Diff_Base):
 
     @ti.func
     def _Voronoi_connect_vertice_func(self,I):
-        if(self.ps.vor_point_edge_number[I]>10):
-            print("self.ps.vor_point_edge_number[I]",I,self.ps.vor_point_edge_number[I])
         if(self.ps.vor_point_edge_number[I]!=0):
             self.ps.vor_point_edge_sort[I][0]=0
             now=0
@@ -754,7 +725,6 @@ class Voronoi_Diff_Base(Diff_Base):
                 repeat=0
                 for j in range(i):
                     if(self.ps.vor_point_edge_sort[I][j]==now):
-                        print(j,i,now)
                         repeat=1
                         break
                 if(repeat==1):
@@ -792,21 +762,3 @@ class Voronoi_Diff_Base(Diff_Base):
                 self.ps.vor_point_edge_begin[p2][p2_ind]=v1
                 self.ps.vor_point_edge_end[p2][p2_ind]=v2
                 self.ps.vor_point_point[p2][p2_ind]=p1
-        else:
-            print("Not implementation Error")
-
-
-####################################################
-### Debug
-###################################################
-    @ti.kernel
-    def print_info(self):
-        for i in self.ps.vor_edge_position:
-            ind1=self.ps.vor_edge_position[i][0]
-            ind2=self.ps.vor_edge_position[i][1]
-            vind1=self.ps.vor_edge_vertice[i][0]
-            vind2=self.ps.vor_edge_vertice[i][1]
-            if(ind1 != -1 and ind2!=-1 and vind1!=-1 and vind2!=-1):
-                print(f"ti-edge:{i},index:{ind1},{ind2},pos:{self.ps.x[ind1]},{self.ps.x[ind2]},vertice-index",vind1,vind2,self.ps.vor_vertices[vind1],self.ps.vor_vertices[vind2])
-            else:
-                print(f"ti-edge:{i},index:{ind1},{ind2}")

@@ -185,7 +185,6 @@ class Writer(Diff_Operator):
             )
         else:
             raise NotImplementedError
-        print(f"finish write frame {self.index}")
 
 
 if __name__ == "__main__":

@@ -41,8 +41,6 @@ class Voronoi3_Divergece_Free(Divergece_Free_Base):
         # two method to be selected
         # 0. non-ierative
         # 1. iterative
-        print("for divergence, use coupling method",select,f"note, self.ps.boundary_set_manual:{self.ps.boundary_set_manual}")
-        print("self.ps.compare_experiment",self.ps.compare_experiment)
         if(self.ps.compare_experiment==0):
 
             self.minus(self.ps.v,self.ps.long_v,self.ps.diff_v,1)
@@ -53,8 +51,6 @@ class Voronoi3_Divergece_Free(Divergece_Free_Base):
                     self.minus_previous_pressure(self.ps.tem_pressure_grad,self.ps.v2_grad)
             else:
                 self.assign(self.ps.long_v,self.ps.v,1)
-        begin_error=self.compute_divergence_velocity_error(4,0,False)
-        print("before voronoi:",begin_error)
         if(self.ps.boundary_set_manual==0):
             self.Voronoi3_calculate_pre_conditioner()
         else:
@@ -107,7 +103,7 @@ class Voronoi3_Divergece_Free(Divergece_Free_Base):
                 print("outer loop:",i,"after voronoi:",self.compute_divergence_velocity_error(4,0,False))
             if(select==1 and self.ps.boundary_set_manual==0 and self.ps.compare_experiment==0):
                 self.assign(self.ps.v,self.ps.tem_v,1)
-        print("after voronoi:",self.compute_divergence_velocity_error(4,0,False))
+        self.compute_divergence_velocity_error(4,0,False)  # fills ps.div_error, written as the "div" output
         if(self.ps.boundary_set_manual==0):
             self.add_v2()
 
@@ -120,7 +116,6 @@ class Voronoi3_Divergece_Free(Divergece_Free_Base):
 
     def Voronoi3_velocity_divergence_free_solve_CG_test(self):
         m_iterations_v=0
-        print("before voronoi:",self.compute_divergence_velocity_error(4,0,False))
         self.ps.pressure.fill(0)
         self.ps.pressure_grad.fill(0)
         self.calculate_vector_divergence(4,self.ps.v,self.ps.div,False)
@@ -140,7 +135,7 @@ class Voronoi3_Divergece_Free(Divergece_Free_Base):
         )
         self.Voronoi3_calculate_scalar_gradient(self.ps.pressure,self.ps.pressure_grad,True)
         self._divergence_pressure_project_v(False)
-        print("after voronoi:",self.compute_divergence_velocity_error(4,0,False))
+        self.compute_divergence_velocity_error(4,0,False)  # fills ps.div_error, written as the "div" output
 
 
 ###################################################

@@ -45,7 +45,6 @@ class Voronoi2_Divergece_Free(Divergece_Free_Base):
         # two method to be selected
         # 0. non-ierative
         # 1. iterative
-        print("for divergence, use coupling method",select,f"note, self.ps.boundary_set_manual:{self.ps.boundary_set_manual}")
         if(self.ps.boundary_set_manual==0):
             if(select==0):
                 self.Voronoi2_calculate_scalar_gradient(self.ps.acc_p,self.ps.tem_pressure_grad,True,6)
@@ -53,8 +52,6 @@ class Voronoi2_Divergece_Free(Divergece_Free_Base):
                 self.minus_previous_pressure(self.ps.tem_pressure_grad,self.ps.v2_grad)
         else:
             self.assign(self.ps.long_v,self.ps.v,1)
-        begin_error=self.compute_divergence_velocity_error(3,0,False)
-        print("before voronoi:",begin_error)
         if(self.ps.boundary_set_manual==0):
             pass
         else:
@@ -106,7 +103,7 @@ class Voronoi2_Divergece_Free(Divergece_Free_Base):
                 print("outer loop:",i,"after voronoi:",self.compute_divergence_velocity_error(3,0,False))
             if(select==1 and self.ps.boundary_set_manual==0):
                 self.assign(self.ps.v,self.ps.tem_v,1)
-        print("after voronoi:",self.compute_divergence_velocity_error(3,0,False))
+        self.compute_divergence_velocity_error(3,0,False)  # fills ps.div_error, written as the "div" output
         if(self.ps.boundary_set_manual==0):
             self.add_v2()
     @ti.kernel
@@ -117,7 +114,6 @@ class Voronoi2_Divergece_Free(Divergece_Free_Base):
 
     def Voronoi2_velocity_divergence_free_solve_CG_test(self):
         m_iterations_v=0
-        print("before voronoi:",self.compute_divergence_velocity_error(3,0,False))
         self.ps.pressure.fill(0)
         self.ps.pressure_grad.fill(0)
         self.calculate_vector_divergence(3,self.ps.v,self.ps.div,False)
@@ -137,7 +133,7 @@ class Voronoi2_Divergece_Free(Divergece_Free_Base):
         )
         self.Voronoi2_calculate_scalar_gradient(self.ps.pressure,self.ps.pressure_grad,True)
         self._divergence_pressure_project_v(False)
-        print("after voronoi:",self.compute_divergence_velocity_error(3,0,False))
+        self.compute_divergence_velocity_error(3,0,False)  # fills ps.div_error, written as the "div" output
 
 
 ###################################################

@@ -17,18 +17,13 @@ class Voronoi3_Fluid_Force(Fluid_Force_Base):
     def Voronoi3_compute_fluid_non_pressure_forces(self):
         # first calculate velocity Laplace
         # then compute acc
-        print("1")
         self.Voronoi3_compute_fluid_non_pressure_forces_kernel()
 
         self.ps.norm.fill(0)
-        print("2")
         self._Voronoi3_compute_fluid_air_norm_kernel(self.ps.edge_number[None],self.ps.norm)
-        print("3")
         self.normalize(self.ps.norm,0)
-        print("4")
         self.ps.curvature.fill(0)
         self._Voronoi3_compute_fluid_air_curvauture_kernel(self.ps.edge_number[None],self.ps.norm,self.ps.curvature)
-        print("5")
     @ti.kernel
     def Voronoi3_compute_fluid_non_pressure_forces_kernel(self):
         for p_i in ti.grouped(self.ps.x):

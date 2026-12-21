@@ -14,18 +14,13 @@ class Voronoi2_Fluid_Force(Fluid_Force_Base):
         Fluid_Force_Base.__init__(self,particle_system,density_0,surface_tension,viscosity)
 
     def Voronoi2_compute_fluid_non_pressure_forces(self):
-        print("1")
         self.Voronoi2_compute_fluid_non_pressure_forces_kernel()
 
         self.ps.norm.fill(0)
-        print("2")
         self._Voronoi2_compute_fluid_air_norm_kernel(self.ps.edge_number[None],self.ps.norm)
-        print("3")
         self.normalize(self.ps.norm,0)
-        print("4")
         self.ps.curvature.fill(0)
         self._Voronoi2_compute_fluid_air_curvauture_kernel(self.ps.edge_number[None],self.ps.norm,self.ps.curvature)
-        print("5")
 
     @ti.kernel
     def Voronoi2_compute_fluid_non_pressure_forces_kernel(self):

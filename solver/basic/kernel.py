@@ -27,8 +27,6 @@ class Kernel(Math):
             result = self._cubic_kernel_derivative(r)
         elif(select==1):
             result =self._corrected_cubic_kernel_derivative(r)
-        elif(select==2):
-            print("Not Implemement")
         return result
 
     @ti.func

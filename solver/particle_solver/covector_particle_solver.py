@@ -13,10 +13,7 @@ class Covector_Particle_Solver(Particle_Solver_Base):
 
         # pre-calculation for the first update
         self.first_time_set_voronoi=False
-        print("Note, flowmap_length is ",self.reset_max_step)
-        print("surface coupling method is ",self.select_surface_coupling)
         if(not self.first_time_set_voronoi):
-            print("now reset the flowmap")
             self.pre_calculation(3)
             self.first_time_set_voronoi=True
             self.reset_step=0
@@ -46,7 +43,6 @@ class Covector_Particle_Solver(Particle_Solver_Base):
         self.ps.total_time[None]+=self.dt[None]
         # advect and update geometry
         if(self.reset_step>=self.reset_max_step):
-            print("now reset the flowmap")
             self.reset_step=0
             self.reset_dPsi(self.flowmap_calculation,4,self.dt)
         self.advect()

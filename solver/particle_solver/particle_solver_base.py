@@ -62,7 +62,6 @@ class Particle_Solver_Base(Divergece_Free,Fluid_Force_Solver,Flow_Map_Calculatio
             num_step=int(self.dt[None]/tem)+1
             self.num_step[None]=num_step
             self.dt[None]=self.dt[None]/num_step
-        print(self.ps.particle_diameter,self.max_v_norm[None],"real dt:",self.dt[None],"cfl dt",cfl_dt,"setting dt",self.save_dt[None])
 
 
     @ti.func
@@ -166,7 +165,6 @@ class Particle_Solver_Base(Divergece_Free,Fluid_Force_Solver,Flow_Map_Calculatio
         self.update_cfl()
         self.frame_index+=1
         for i in range(self.num_step[None]):
-            print(f"substep:{i},total_substep:{self.num_step[None]};total_time:{self.save_dt[None]},step_time:{self.dt[None]}")
             self.substep1()
             if(self.frame_index%1==0):
                 self.ps.free_surface_sampling_and_initialize(self.ps.free_surface_inner,self.ps.free_surface_thickness,reset_air_particle=True)

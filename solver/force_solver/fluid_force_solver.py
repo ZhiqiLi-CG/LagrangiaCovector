@@ -13,7 +13,6 @@ class Fluid_Force_Solver(Voronoi2_Fluid_Force, Voronoi3_Fluid_Force):
         Voronoi3_Fluid_Force.__init__(self, particle_system, density_0, surface_tension, viscosity)
 
     def compute_fluid_non_pressure_forces(self, method):
-        print("compute_fluid_non_pressure_forces method:", METHOD_NAME[method])
         if method == 3:
             self.Voronoi2_compute_fluid_non_pressure_forces()
         elif method == 4:

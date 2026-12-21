@@ -13,7 +13,6 @@ class Divergece_Free(Voronoi2_Divergece_Free, Voronoi3_Divergece_Free):
         Voronoi3_Divergece_Free.__init__(self, particle_system, density_0, dt, lax, epsilon)
 
     def velocity_divergence_free_solve(self, method, all_method_type, test=False, select=0):
-        print("velocity_divergence_free_solve method:", METHOD_NAME[method])
         if method == 3:
             if test:
                 self.Voronoi2_velocity_divergence_free_solve_CG_test()

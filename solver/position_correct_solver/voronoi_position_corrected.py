@@ -24,7 +24,6 @@ class Voronoi_Position_Corrected(Diff_Operator):
                         break
 
     def Voronoi_correct_position(self,method,position_correction_method):
-        print("begin to correct position, use method:",position_correction_method+1)
         if(not (position_correction_method==0 or position_correction_method==2)):
             raise Exception("For position correction, only method 1 and 3 is allowed, not method",position_correction_method+1)
         # reuse CG_tem1 and CG_tem2 here

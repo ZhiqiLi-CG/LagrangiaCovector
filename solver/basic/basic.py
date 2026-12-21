@@ -101,25 +101,10 @@ class Basic:
             if(only_element==4 and (self.ps.is_dynamic[I]==self.ps.material_fluid or self.ps.is_dynamic[I]==self.ps.material_air)):
                 if((source[I]-dist[I]).norm()<self.ps.support_radius):
                     dist[I]=source[I]
-    @ti.kernel
-    def compare_scalar(self, data1:ti.template(),data2:ti.template()):
-        for I in ti.grouped(data1):
-            if(abs(data1[I]-data2[I])>1e-10):
-                print("diff",data1[I],data2[I],I,self.ps.x[I])
 
     @ti.kernel
     def copy(self, data1:ti.template(),data2:ti.template()):
         for I in ti.grouped(data1):
             data1[I]=data2[I]
 
-    @ti.kernel
-    def compare_vector(self, data1:ti.template(),data2:ti.template()):
-        for I in ti.grouped(data1):
-            if((data1[I]-data2[I]).norm()>1e-10):
-                print("diff",data1[I],data2[I],I,self.ps.x[I])
 
-    @ti.kernel
-    def print_field(self,field:ti.template()):
-        for i in field:
-            if(self.ps.is_dynamic[i]==1):
-                print("test:",i,field[i]*100000,self.ps.x[i],self.ps.is_dynamic[i])

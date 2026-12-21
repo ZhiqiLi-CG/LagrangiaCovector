@@ -18,5 +18,5 @@ class Process:
             self.solver.step()
             t1 = datetime.now()
             n = self.solver.num_step[None]
-            print(f"#### frame {self.writer.index}: {n} substeps, {(t1 - t0).total_seconds() / n:.3f} s / substep")
+            print(f"frame {self.writer.index}: t = {self.ps.total_time[None]:.4f}, {self.ps.particle_actual_num[None]} particles, {n} substeps, {(t1 - t0).total_seconds() / n:.3f} s / substep")
             self.writer.write()

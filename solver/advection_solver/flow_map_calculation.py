@@ -67,7 +67,6 @@ class Flow_Map_Calculation(Diff_Operator):
                     idx=(self.ps.traj_index[I]-i+self.ps.traj_length)%self.ps.traj_length
                     judge=abs(ti.math.determinant(self.ps.dPsi_use[I]@self.assign_traj2mat(I,idx,self.ps.dPsi_traj)))
                     if(judge>1+self.max_det or judge<1-self.max_det):
-                            print("too large or too small det",abs(ti.math.determinant(self.ps.dPsi_use[I]@self.assign_traj2mat(I,idx,self.ps.dPsi_traj))))
                             break
                     self.ps.traj_back_index[I]+=1
                     self.ps.dPsi_use[I]=self.assign_traj2mat(I,idx,self.ps.dPsi_traj)@self.ps.dPsi_use[I]
@@ -90,7 +89,6 @@ class Flow_Map_Calculation(Diff_Operator):
         if(self.ps.debug==1):
             self.test_flowmap_accuracy(method)
         self.ps.traj_back_index.fill(0)
-        print("use flow map calculation method:",flow_map_calculation)
         if(flow_map_calculation==0):
             self.compute_dPsi(method,dt)
             self.activate_value_to_use()
@@ -114,10 +112,8 @@ class Flow_Map_Calculation(Diff_Operator):
             if(is_init==0):
                 if(flow_map_calculation==2):
                     # calculate the dPsi of last time
-                    print("calculate the dPsi of last time")
                     self.compute_dPsi(method,dt)
                 self.ps.traj_now_length+=1
-                print("self.ps.traj_now_length ",self.ps.traj_now_length)
                 self.store_flowmap_info()
             else:
                 self.ps.traj_index.fill(-1)
@@ -134,10 +130,8 @@ class Flow_Map_Calculation(Diff_Operator):
             self.ps.has_been_surface[p_i]=0
 
     def advect_dPsi(self,method,dt):
-        print("Method for advection",method)
         self._advect_Psi_kernel(dt)
     def compute_dPsi(self,method,dt):
-        print("Method for advection",method)
         self.calculate_vector_gradient(method,self.ps.x_0,self.ps.dPsi,False,3)
 
 ################################################
@@ -149,7 +143,6 @@ class Flow_Map_Calculation(Diff_Operator):
 
     @ti.kernel
     def _advect_Psi_kernel_RK4(self,dt:ti.template()):
-        print("compare:",self.dt[None],dt[None])
         for p_i in ti.grouped(self.ps.x_0):
             if self.ps.is_dynamic[p_i] == self.ps.material_fluid:
                 k1=self.fxy(self.ps.dPsi[p_i],p_i)

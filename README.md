@@ -1,10 +1,9 @@
 # Lagrangian Covector Fluid with Free Surface
 
-Code for the paper *Lagrangian Covector Fluid with Free Surface* (Zhiqi Li, Barnabás Börcsök, Duowen Chen,
-Yutong Sun, Bo Zhu, Greg Turk; SIGGRAPH 2024 Conference Papers).
+Official code for **Lagrangian Covector Fluid with Free Surface** (SIGGRAPH 2024 Conference Papers)
+by Zhiqi Li, Barnabás Börcsök, Duowen Chen, Yutong Sun, Bo Zhu and Greg Turk.
 
-[Paper](https://arxiv.org/abs/2405.09801) · [Project page](https://zhiqili-cg.github.io/CovectorFluidFreeSurface/) ·
-[Video](https://www.youtube.com/watch?v=MCa_CwekSAM)
+[Paper](https://arxiv.org/abs/2405.09801) · [Project page](https://zhiqili-cg.github.io/CovectorFluidFreeSurface/) · [Video](https://www.youtube.com/watch?v=MCa_CwekSAM)
 
 A particle fluid solver on Voronoi diagrams. Velocity is carried as a covector along particle trajectories with
 long-range flow maps in the fluid interior, and coupled to a short-range projection near the free surface.
