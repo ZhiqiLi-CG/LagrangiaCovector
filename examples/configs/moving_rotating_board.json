@@ -1,0 +1,60 @@
+{
+	"Configuration": 
+	{
+		"scene_name": "moving_rotation",
+        "domainStart": [0.0, 0.0],
+        "domainEnd": [5, 5],
+		"particleRadius": 0.002,
+		"numberOfStepsPerRenderUpdate": 1,
+		"density0": 1000, 
+		"cfl":1.0,
+		"reserve_particle_num":120000,
+		"max_edge_vertices_number":100,
+		"ghost_point_support_ratio":1,
+		"ghost_point_inner":2,
+		"ghost_point_thick":4,
+		"flowmap_length":10,
+		"select_surface_coupling":0,
+		"random_range":0.0,
+		"test_mode":0,
+		"simulationMethod": 1,
+		"simulationSubMethod": 3,
+		"testCase": 0,
+		"compare_experiment":0,
+		"boundary_set_manual": 0,
+		"flow_map_calculation": 0,
+		"position_corrected": 0,
+		"surface_thick":3,
+		"debug":0,
+		"gravitation": [0.0, 0],
+		"timeStepSize": 0.000025,
+		"stiffness": 50000,
+		"exponent": 7,
+		"boundaryHandlingMethod": 0,
+		"exportFrame": false,
+		"exportPly": false,
+		"exportObj": false
+	},
+	"FluidBlocks": [
+		{
+            "objectId": 0,
+			"start": [0, 0],
+			"end": [2.4, 1.0],
+			"translation": [0.1, 0.1],
+			"scale": [1, 1],
+			"velocity": [0.0, 0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 1,
+			"start": [0.40, 0.49],
+			"end": [0.60, 0.51],
+			"translation": [0.1, 0.1],
+			"scale": [1, 1],
+			"velocity": [0.0, 0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		}
+	]
+}

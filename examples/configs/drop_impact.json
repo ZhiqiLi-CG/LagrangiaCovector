@@ -1,0 +1,79 @@
+{
+	"Configuration": {
+		"scene_name": "drop_impact",
+		"domainStart": [ 0.0, 0.0 ],
+		"domainEnd": [ 0.4, 1.2 ],
+		"particleRadius": 0.00075,
+		"numberOfStepsPerRenderUpdate": 1,
+		"density0": 1000,
+		"cfl":1.0,
+		"reserve_particle_num":120000,
+		"max_edge_vertices_number":100,
+		"ghost_point_support_ratio":0.8,
+		"ghost_point_inner":2,
+		"ghost_point_thick":5,
+		"flowmap_length":10,
+		"select_surface_coupling":0,
+		"random_range":0.1,
+		"test_mode":0,
+		"simulationMethod": 1,
+		"simulationSubMethod": 4,
+		"testCase": 0,
+		"flow_map_calculation": 0,
+		"position_corrected": 0,
+		"surface_thick":5,
+		"debug":0,
+		"gravitation": [ 0.0, -10.0 ],
+		"timeStepSize": 0.003,
+		"stiffness": 50000,
+		"exponent": 7,
+		"boundaryHandlingMethod": 0,
+		"exportFrame": false,
+		"exportPly": false,
+		"exportObj": false
+	},
+	"FluidBlocks": [
+		{
+            "objectId": 0,
+			"start": [0.125, 0.07],
+			"end": [0.175, 0.12],
+			"backup_start": [0.125, 0.10],
+			"backup_end": [0.175, 0.15],
+			"translation": [0.05, 0.05],
+			"scale": [1, 1],
+			"velocity": [0.0, 0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 1,
+			"start": [0, 0],
+			"end": [0.3, 0.05],
+			"translation": [0.05, 0.05],
+			"scale": [1, 1],
+			"velocity": [0.0, 0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 2,
+			"start": [0, 0.0508],
+			"end": [0.01, 0.55],
+			"translation": [0.05, 0.05],
+			"scale": [1, 1],
+			"velocity": [0.0, 0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 3,
+			"start": [0.2908, 0.0508],
+			"end": [0.30, 0.55],
+			"translation": [0.05, 0.05],
+			"scale": [1, 1],
+			"velocity": [0.0, 0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		}
+	]
+}

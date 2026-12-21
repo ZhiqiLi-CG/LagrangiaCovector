@@ -1,0 +1,156 @@
+{
+	"Configuration": 
+	{
+		"scene_name": "dam_break_3D",
+        "domainStart": [0.0, 0.0, 0.0],
+        "domainEnd": [2.7, 2.7 ,2.7],
+		"particleRadius": 0.015,
+		"numberOfStepsPerRenderUpdate": 1,
+		"density0": 1000, 
+		"cfl":0.6,
+		"reserve_particle_num":200000,
+		"max_edge_vertices_number":100,
+		"ghost_point_support_ratio":0.8,
+		"ghost_point_inner":2,
+		"ghost_point_thick":3,
+		"flowmap_length":20,
+		"select_surface_coupling":0,
+		"random_range":0.0,
+		"test_mode":0,
+		"simulationMethod": 1,
+		"simulationSubMethod": 3,
+		"testCase": 0,
+		"flow_map_calculation": 0,
+		"position_corrected": 0,
+		"surface_thick":3,
+		"debug":0,
+		"gravitation": [0.0, 0,-10.0],
+		"timeStepSize": 0.0075,
+		"stiffness": 50000,
+		"exponent": 7,
+		"boundaryHandlingMethod": 0,
+		"exportFrame": false,
+		"exportPly": false,
+		"exportObj": false
+	},
+	"FluidBlocks": [
+		{
+            "objectId": 10,
+			"start": [0, 0, 0],
+			"end": [2, 2, 0.1],
+			"translation": [0.1, 0.1,0.1],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 1,
+			"start": [0, 0, 0.1],
+			"end": [0.1, 2, 2],
+			"translation": [0.1, 0.1,0.1],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 2,
+			"start": [0.1, 0, 0.1],
+			"end": [2, 0.1, 2],
+			"translation": [0.1, 0.1,0.1],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 3,
+			"start": [1.9, 0.1, 0.1],
+			"end": [2, 2, 2],
+			"translation": [0.1, 0.1,0.1],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 4,
+			"start": [0.1, 1.9, 0.1],
+			"end": [1.9, 2, 2],
+			"translation": [0.1, 0.1,0.1],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+            "objectId": 0,
+			"start": [0.12, 0.12, 0.12],
+			"end": [1.3, 1.3, 1.3],
+			"translation": [0.1, 0.1,0.1],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		
+
+
+		{
+			"self_radius":0.05,
+            "objectId": 10,
+			"start": [0, 0, 0],
+			"end": [2.5, 2.5, 0.1],
+			"translation": [0.05, 0.05,0.05],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+			"self_radius":0.05,
+            "objectId": 11,
+			"start": [0, 0, 0.1],
+			"end": [0.1, 2.5, 2.5],
+			"translation": [0.05, 0.05,0.05],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+			"self_radius":0.05,
+            "objectId": 12,
+			"start": [0.1, 0, 0.1],
+			"end": [2.5, 0.1, 2.5],
+			"translation": [0.05, 0.05,0.05],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+			"self_radius":0.05,
+            "objectId": 13,
+			"start": [2.4, 0.1, 0.1],
+			"end": [2.5, 2.5, 2.5],
+			"translation": [0.05, 0.05,0.05],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		},
+		{
+			"self_radius":0.05,
+            "objectId": 14,
+			"start": [0.1, 2.4, 0.1],
+			"end": [2.4, 2.5, 2.5],
+			"translation": [0.05, 0.05,0.05],
+			"scale": [1, 1,1],
+			"velocity": [0.0, 0.0,0.0],
+			"density": 1000.0,
+			"color": [50, 100, 200]
+		}
+	]
+}
